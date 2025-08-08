@@ -2,21 +2,7 @@ import { useEffect, useState } from "react";
 import CardMusic from "./components/CardMusic";
 import Section from "./components/Section";
 import "./App.css";
-
-interface Album {
-  cover_medium: string;
-}
-
-interface Artist {
-  name: string;
-}
-
-interface Release {
-  id: number;
-  album: Album;
-  title: string;
-  artist: Artist;
-}
+import type { Release } from "./types";
 
 function App() {
   const [newReleases, setNewReleases] = useState<Release[]>([]);
@@ -207,7 +193,7 @@ function App() {
           </ul>
         </aside>
         {/* Main content */}
-        <main className="col-12 col-md-10 p-3 offset-md-2">
+        <main className="main-content-with-sidebar col-12 col-md-10 p-3 offset-md-2">
           <h2 className="mb-4">Novità</h2>
 
           {/* Nuovi episodi radio */}
@@ -219,6 +205,12 @@ function App() {
                   title="Prólogo con Abuelo"
                   isRadio
                   className="card-hover"
+                  track={{
+                    id: 1,
+                    title: "Prólogo con Abuelo",
+                    artist: { name: "Artista Radio" },
+                    album: { cover_medium: "/assets/images/1a.png" },
+                  }}
                 />
               </div>
               <div className="col">
@@ -227,6 +219,12 @@ function App() {
                   title="The Wanderer"
                   isRadio
                   className="card-hover"
+                  track={{
+                    id: 2,
+                    title: "The Wanderer",
+                    artist: { name: "Artista Radio" },
+                    album: { cover_medium: "/assets/images/1b.png" },
+                  }}
                 />
               </div>
               <div className="col">
@@ -235,6 +233,12 @@ function App() {
                   title="Michael Bublé & Carly Pearce"
                   isRadio
                   className="card-hover"
+                  track={{
+                    id: 3,
+                    title: "Michael Bublé & Carly Pearce",
+                    artist: { name: "Michael Bublé & Carly Pearce" },
+                    album: { cover_medium: "/assets/images/1c.png" },
+                  }}
                 />
               </div>
               <div className="col">
@@ -243,6 +247,12 @@ function App() {
                   title="Stephan Moccio & Zane Lowe"
                   isRadio
                   className="card-hover"
+                  track={{
+                    id: 4,
+                    title: "Stephan Moccio & Zane Lowe",
+                    artist: { name: "Stephan Moccio & Zane Lowe" },
+                    album: { cover_medium: "/assets/images/2a.png" },
+                  }}
                 />
               </div>
               <div className="col">
@@ -251,6 +261,12 @@ function App() {
                   title="Chart Spotlight: Julia Michaels"
                   isRadio
                   className="card-hover"
+                  track={{
+                    id: 5,
+                    title: "Chart Spotlight: Julia Michaels",
+                    artist: { name: "Julia Michaels" },
+                    album: { cover_medium: "/assets/images/2b.png" },
+                  }}
                 />
               </div>
             </div>
@@ -269,6 +285,7 @@ function App() {
                       title={release.title}
                       subtitle={release.artist.name}
                       className="card-hover"
+                      track={release}
                     />
                   </div>
                 ))}
@@ -342,32 +359,34 @@ function App() {
       </div>
 
       {/* Footer */}
-      <footer className="footer-apple mt-auto pt-4 pb-2 px-3">
-        <div className="d-flex flex-wrap justify-content-between align-items-center mb-2 small text-muted">
-          <div>
-            Italia <span className="mx-2">|</span> English (UK)
+      <footer className="footer-apple">
+        <div className="main-content-with-sidebar px-4 py-3">
+          <div className="d-flex flex-wrap justify-content-between align-items-center mb-2 small">
+            <div>
+              Italia <span className="mx-2">|</span> English (UK)
+            </div>
+            <div className="text-end">
+              Copyright © 2024 <span className="fw-semibold">Apple Inc.</span>{" "}
+              Tutti i diritti riservati.
+            </div>
           </div>
-          <div className="text-end">
-            Copyright © 2024 <span className="fw-semibold">Apple Inc.</span>{" "}
-            Tutti i diritti riservati.
+          <div className="d-flex flex-wrap gap-3 small text-muted mb-2">
+            <a href="#" className="footer-link">
+              Condizioni dei servizi internet
+            </a>
+            <a href="#" className="footer-link">
+              Apple Music e privacy
+            </a>
+            <a href="#" className="footer-link">
+              Avviso sui cookie
+            </a>
+            <a href="#" className="footer-link">
+              Supporto
+            </a>
+            <a href="#" className="footer-link">
+              Feedback
+            </a>
           </div>
-        </div>
-        <div className="d-flex flex-wrap gap-3 small text-muted mb-2">
-          <a href="#" className="footer-link">
-            Condizioni dei servizi internet
-          </a>
-          <a href="#" className="footer-link">
-            Apple Music e privacy
-          </a>
-          <a href="#" className="footer-link">
-            Avviso sui cookie
-          </a>
-          <a href="#" className="footer-link">
-            Supporto
-          </a>
-          <a href="#" className="footer-link">
-            Feedback
-          </a>
         </div>
       </footer>
 

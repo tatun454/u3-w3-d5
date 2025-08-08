@@ -1,2 +1,1 @@
-# u3-w3-d5
-
+- ho provato a integrare anche gli extra, all'ultimo mi sono un pò confuso ma sono riuscito a rendere funzionante il pulsante aggingi ai preferiti.

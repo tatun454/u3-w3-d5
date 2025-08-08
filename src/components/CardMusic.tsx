@@ -1,4 +1,8 @@
 import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addFavorite, removeFavorite, setPlayerTrack } from "../store/actions";
+import type { Release } from "../types";
+import type { RootState } from "../store";
 
 interface CardMusicProps {
   imageSrc: string;
@@ -6,6 +10,7 @@ interface CardMusicProps {
   subtitle?: string;
   isRadio?: boolean;
   className?: string;
+  track: Release;
 }
 
 const CardMusic: React.FC<CardMusicProps> = ({
@@ -14,7 +19,15 @@ const CardMusic: React.FC<CardMusicProps> = ({
   subtitle,
   isRadio,
   className,
+  track,
 }) => {
+  const dispatch = useDispatch();
+  const favorites = useSelector((state: RootState) => state.favorites);
+
+  const isFavorite = favorites.some((fav: Release) => fav.id === track.id);
+
+  if (!track) return null;
+
   return (
     <div className={`card bg-secondary text-light h-100 ${className || ""}`}>
       <img src={imageSrc} className="card-img-top" alt={title} />
@@ -35,6 +48,35 @@ const CardMusic: React.FC<CardMusicProps> = ({
             Radio
           </span>
         )}
+        <div className="d-flex gap-2 mt-2">
+          <button
+            className="btn btn-outline-light btn-sm d-flex align-items-center"
+            onClick={() => dispatch(setPlayerTrack(track))}
+            title="Play"
+            type="button"
+          >
+            <i className="bi bi-play-fill me-1"></i> Play
+          </button>
+          <button
+            className={`btn btn-sm d-flex align-items-center ${
+              isFavorite ? "btn-danger" : "btn-outline-danger"
+            }`}
+            onClick={() =>
+              isFavorite
+                ? dispatch(removeFavorite(track.id))
+                : dispatch(addFavorite(track))
+            }
+            title={
+              isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"
+            }
+            type="button"
+          >
+            <i
+              className={`bi ${isFavorite ? "bi-heart-fill" : "bi-heart"} me-1`}
+            ></i>
+            {isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+          </button>
+        </div>
       </div>
     </div>
   );
